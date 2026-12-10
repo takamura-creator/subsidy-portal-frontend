@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { INDUSTRY_LPS } from "@/data/industry-lp";
+import { SERVICE_PREFECTURES } from "@/lib/constants";
 
 export default function Footer() {
   return (
@@ -61,7 +62,8 @@ export default function Footer() {
             <ul className="text-sm space-y-2">
               <li><Link href="/cases" className="hover:text-white transition">導入事例一覧</Link></li>
               <li><Link href="/cases/jichikai" className="hover:text-white transition">自治会向け施工事例</Link></li>
-              {["東京都", "大阪府", "神奈川県", "愛知県", "福岡県"].map((p) => (
+              {/* 施工対応6都県（検索に出す県別ページ）を先に、以前から載せていた3府県を後に並べる */}
+              {[...SERVICE_PREFECTURES, "大阪府", "愛知県", "福岡県"].map((p) => (
                 <li key={p}>
                   <Link href={`/lp/${p}`} className="hover:text-white transition">
                     {p}の補助金

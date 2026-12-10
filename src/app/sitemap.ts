@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { SERVICE_PREFECTURES } from "@/lib/constants";
 import { listPublishedCases } from "@/data/cases";
 import { getAllSubsidies } from "@/lib/subsidies-server";
+import { filterCameraOnly } from "@/lib/subsidyFilters";
 import { ARTICLES } from "@/data/articles";
 import { INDUSTRY_LPS } from "@/data/industry-lp";
 import { JICHIKAI_CASES } from "@/data/cases-jichikai";
@@ -49,7 +50,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Sprint 4 Task 0 で SSG 化された補助金詳細（getAllSubsidies() の実件数）を Search Console に発見させる
   const { subsidies: allSubsidies } = await getAllSubsidies();
-  const subsidyPages: MetadataRoute.Sitemap = allSubsidies.map((s) => ({
+  // 補助金一覧（/subsidies）と同じ filterCameraOnly を通し、一覧に出さない補助金（介護目的・施工対応エリア外・カメラ無関係）は sitemap にも載せない
+  const subsidyPages: MetadataRoute.Sitemap = filterCameraOnly(allSubsidies).map((s) => ({
     url: `${SITE_URL}/subsidies/${s.id}`,
     lastModified: now,
     changeFrequency: "weekly" as const,
